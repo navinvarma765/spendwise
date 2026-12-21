@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-bg: 11 14 20;
+    --c-side: 17 20 27;
+    --c-card: 23 27 36;
+    --c-tx: 255 255 255;
+    --c-g200: 229 231 235;
+    --c-g300: 209 213 219;
+    --c-g400: 156 163 175;
+    --c-g500: 107 114 128;
+    --c-inc: 34 197 94;
+    --c-exp: 239 68 68;
+    --c-acc: 37 99 235;
+    --c-acct: 147 197 253;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --c-bg: 244 246 250;
+    --c-side: 255 255 255;
+    --c-card: 255 255 255;
+    --c-tx: 15 23 42;
+    --c-g200: 30 41 59;
+    --c-g300: 51 65 85;
+    --c-g400: 100 116 139;
+    --c-g500: 148 163 184;
+    --c-inc: 22 163 74;
+    --c-exp: 220 38 38;
+    --c-acct: 29 78 216;
+    color-scheme: light;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-acc));
+    outline-offset: 2px;
+  }
+  body {
+    @apply bg-surface-bg text-white antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-surface-card shadow-lg shadow-black/20;
+  }
+  html[data-theme="light"] .card {
+    box-shadow: 0 4px 16px rgb(15 23 42 / 0.08);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-gray-200 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input:focus-visible {
+    outline: none;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-surface-bg px-3.5 py-2.5 text-sm text-white placeholder:text-gray-500 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-60;
+  }
+}
+
+/* Recharts follows the active mode */
+.recharts-cartesian-axis-tick-value {
+  fill: rgb(var(--c-g400));
+}
+.recharts-cartesian-grid line {
+  stroke: rgb(var(--c-tx) / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
