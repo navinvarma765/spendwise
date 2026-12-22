@@ -1,4 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 interface BaseProps {
   label: string;
@@ -33,17 +37,49 @@ function describedBy(name: string, error?: string, hint?: string) {
   return error ? `${name}-error` : hint ? `${name}-hint` : undefined;
 }
 
-export function Field({ label, name, error, hint, className = "", ...props }: BaseProps & InputHTMLAttributes<HTMLInputElement>) {
+export function Field({
+  label,
+  name,
+  error,
+  hint,
+  className = "",
+  type,
+  ...props
+}: BaseProps & InputHTMLAttributes<HTMLInputElement>) {
+  const [visible, setVisible] = useState(false);
+  const isPassword = type === "password";
+
+  const input = (
+    <input
+      id={name}
+      name={name}
+      type={isPassword && visible ? "text" : type}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedBy(name, error, hint)}
+      className={`input ${error ? errorClass : ""} ${isPassword ? "pr-11" : ""} ${className}`}
+      {...props}
+    />
+  );
+
   return (
     <Wrapper label={label} name={name} error={error} hint={hint}>
-      <input
-        id={name}
-        name={name}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(name, error, hint)}
-        className={`input ${error ? errorClass : ""} ${className}`}
-        {...props}
-      />
+      {isPassword ? (
+        <div className="relative">
+          {input}
+          <button
+            type="button"
+            onClick={() => setVisible((current) => !current)}
+            disabled={props.disabled}
+            aria-label={visible ? "Hide password" : "Show password"}
+            aria-pressed={visible}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-gray-400 hover:text-white disabled:opacity-60"
+          >
+            {visible ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+          </button>
+        </div>
+      ) : (
+        input
+      )}
     </Wrapper>
   );
 }
