@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
@@ -11,7 +12,6 @@ import {
   PiggyBank,
   Settings,
   Tags,
-  Wallet,
   X,
 } from "lucide-react";
 
@@ -64,10 +64,10 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
       >
         <div className="flex h-16 items-center justify-between px-5">
           <Link href="/dashboard" className="flex items-center gap-2.5" onClick={onClose}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-500">
-              <Wallet className="h-5 w-5 text-on-accent" aria-hidden />
+            <Image src="/brand/app-icon.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" />
+            <span className="text-lg font-semibold tracking-tight">
+              Spend<span className="text-[#D4A95A]">Wise</span>
             </span>
-            <span className="text-lg font-semibold tracking-tight">SpendWise</span>
           </Link>
           <button
             type="button"

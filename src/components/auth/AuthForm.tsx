@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { firstErrors, loginSchema, registerSchema } from "@/lib/validation";
 import { Field } from "@/components/ui/Field";
 import { useToast } from "@/components/ui/ToastProvider";
+import { SocialButtons } from "./SocialButtons";
 
 type Mode = "login" | "register";
 const NETWORK_ERROR = "Something went wrong. Check your connection and try again.";
@@ -92,15 +93,15 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
   if (confirmEmail) {
     return (
       <div className="text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent-text">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/60 text-accent-text">
           <MailCheck className="h-6 w-6" aria-hidden />
         </span>
         <h2 className="mt-4 text-lg font-semibold">Check your email</h2>
-        <p className="mt-2 text-sm text-gray-400">
-          We sent a confirmation link to <span className="text-white">{confirmEmail}</span>. Open it to finish
+        <p className="mt-2 text-sm text-[#2a2a2a]">
+          We sent a confirmation link to <span className="font-semibold">{confirmEmail}</span>. Open it to finish
           creating your account, then log in.
         </p>
-        <Link href="/login" className="mt-6 inline-block text-sm text-accent-text hover:underline">
+        <Link href="/login" className="mt-6 inline-block text-sm font-medium text-accent-text hover:underline">
           Go to login
         </Link>
       </div>
@@ -109,63 +110,80 @@ export function AuthForm({ mode, next }: { mode: Mode; next: string }) {
 
   const isLogin = mode === "login";
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
-      {formError && (
-        <p role="alert" className="rounded-xl border border-expense/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-expense">
-          {formError}
-        </p>
-      )}
+    <>
+      <form onSubmit={onSubmit} noValidate className="space-y-3.5">
+        {formError && (
+          <p role="alert" className="rounded-md border border-expense/40 bg-white/70 px-3 py-2 text-xs text-expense">
+            {formError}
+          </p>
+        )}
 
-      {!isLogin && (
-        <Field label="Full name" name="fullName" autoComplete="name" error={errors.fullName} disabled={loading} />
-      )}
-      <Field label="Email" name="email" type="email" autoComplete="email" error={errors.email} disabled={loading} />
-      <Field
-        label="Password"
-        name="password"
-        type="password"
-        autoComplete={isLogin ? "current-password" : "new-password"}
-        error={errors.password}
-        hint={isLogin ? undefined : "At least 8 characters, with a letter and a number."}
-        disabled={loading}
-      />
-      {!isLogin && (
+        {!isLogin && (
+          <Field label="Full name" name="fullName" autoComplete="name" placeholder="Your name" error={errors.fullName} disabled={loading} />
+        )}
         <Field
-          label="Confirm password"
-          name="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          error={errors.confirmPassword}
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="username@gmail.com"
+          error={errors.email}
           disabled={loading}
         />
-      )}
+        <Field
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete={isLogin ? "current-password" : "new-password"}
+          placeholder="Password"
+          error={errors.password}
+          hint={isLogin ? undefined : "At least 8 characters, with a letter and a number."}
+          disabled={loading}
+        />
+        {isLogin && (
+          <div className="-mt-1 text-right">
+            <Link href="/forgot-password" className="text-xs font-medium text-accent-text hover:underline">
+              Forgot Password?
+            </Link>
+          </div>
+        )}
+        {!isLogin && (
+          <Field
+            label="Confirm password"
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Confirm password"
+            error={errors.confirmPassword}
+            disabled={loading}
+          />
+        )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="btn-primary w-full"
-      >
-        {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-        {isLogin ? "Log in" : "Create account"}
-      </button>
+        <button type="submit" disabled={loading} className="btn-primary mt-1 w-full">
+          {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+          {isLogin ? "Sign in" : "Create account"}
+        </button>
+      </form>
 
-      <p className="text-center text-sm text-gray-400">
+      <SocialButtons onError={setFormError} />
+
+      <p className="-mx-6 mt-6 text-center text-xs text-[#2a2a2a]">
         {isLogin ? (
           <>
-            New to SpendWise?{" "}
-            <Link href="/register" className="text-accent-text hover:underline">
-              Create an account
+            Don&rsquo;t have an account yet?{" "}
+            <Link href="/register" className="font-medium text-accent-text hover:underline">
+              Register for free
             </Link>
           </>
         ) : (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="text-accent-text hover:underline">
+            <Link href="/login" className="font-medium text-accent-text hover:underline">
               Log in
             </Link>
           </>
         )}
       </p>
-    </form>
+    </>
   );
 }

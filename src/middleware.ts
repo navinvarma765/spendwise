@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
-const AUTH_PAGES = ["/login", "/register"];
-const PUBLIC_PATHS = [...AUTH_PAGES, "/auth/callback"];
+const AUTH_PAGES = ["/login", "/register", "/forgot-password"];
+// /reset-password is not listed: it needs the short-lived session from the email link.
+const PUBLIC_PATHS = [...AUTH_PAGES, "/auth/callback", "/auth/reset"];
 
 export async function middleware(request: NextRequest) {
   let env;

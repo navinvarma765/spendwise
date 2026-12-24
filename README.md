@@ -17,12 +17,13 @@ Personal finance tracker. Built in phases.
 ## Supabase setup
 
 1. Create a project at https://supabase.com (free plan is fine).
-2. Open the **SQL Editor** and run these five files from `supabase/migrations/`, one at a time, in this order:
+2. Open the **SQL Editor** and run these six files from `supabase/migrations/`, one at a time, in this order:
    1. `0001_schema.sql` (tables, indexes, timestamps)
    2. `0002_rls.sql` (Row Level Security policies)
    3. `0003_new_user_trigger.sql` (creates a profile and default categories on signup)
    4. `0004_reporting_functions.sql` (totals used by the dashboard)
    5. `0005_analytics_functions.sql` (daily and category-by-month totals for Analytics)
+   6. `0006_oauth_profile_names.sql` (saves the name of people who sign in with Google, GitHub or Facebook)
 
    If you use the Supabase CLI instead: `supabase link --project-ref <ref>` then `supabase db push`.
 3. Go to **Project Settings > API** and copy the project URL and the anon (public) key.
@@ -42,6 +43,10 @@ npm run dev
 ```
 
 Open http://localhost:3000. You will be sent to the login page.
+
+## Login page
+
+Email login, Forgot Password and the Google, GitHub and Facebook buttons are set up in [LOGIN_SETUP.md](LOGIN_SETUP.md).
 
 ## Deploy
 

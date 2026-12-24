@@ -13,7 +13,7 @@ Covers month and timezone logic, URL filter parsing (including bad input), every
 
 ## 2. Database self-test (needs your Supabase project)
 
-1. Run the five migrations in `supabase/migrations/` in order.
+1. Run the six migrations in `supabase/migrations/` in order.
 2. Open the SQL Editor, paste the whole of `supabase/tests/database_selftest.sql` and run it.
 3. The result must show **ALL TESTS PASSED**. A failure stops with a message starting `FAIL:`.
 

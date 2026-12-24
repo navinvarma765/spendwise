@@ -8,6 +8,13 @@ const fullName = z
 
 const email = z.string().trim().toLowerCase().email("Enter a valid email address.");
 
+const passwordRule = z
+  .string()
+  .min(8, "Use at least 8 characters.")
+  .max(72, "Use 72 characters at most.")
+  .regex(/[A-Za-z]/, "Include at least one letter.")
+  .regex(/[0-9]/, "Include at least one number.");
+
 export const loginSchema = z.object({
   email,
   password: z.string().min(1, "Enter your password."),
@@ -17,12 +24,7 @@ export const registerSchema = z
   .object({
     fullName,
     email,
-    password: z
-      .string()
-      .min(8, "Use at least 8 characters.")
-      .max(72, "Use 72 characters at most.")
-      .regex(/[A-Za-z]/, "Include at least one letter.")
-      .regex(/[0-9]/, "Include at least one number."),
+    password: passwordRule,
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -82,3 +84,12 @@ export const budgetSchema = z.object({
   categoryId: z.string().uuid("Pick a category."),
   amount: amountSchema,
 });
+
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({ password: passwordRule, confirmPassword: z.string() })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Passwords do not match.",
+  });

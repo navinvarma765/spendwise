@@ -1,20 +1,27 @@
-import { Wallet } from "lucide-react";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import Image from "next/image";
 
+/**
+ * Login, register and password pages share this look: a dark page, a grey card,
+ * the form on the left and the illustration on the right (hidden on small screens).
+ */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="fixed right-4 top-4">
-        <ThemeToggle />
-      </div>
-      <div className="w-full max-w-sm">
-        <div className="mb-6 flex items-center justify-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-500">
-            <Wallet className="h-5 w-5 text-on-accent" aria-hidden />
-          </span>
-          <span className="text-xl font-semibold tracking-tight">SpendWise</span>
+    <main className="auth-theme flex min-h-screen items-center justify-center px-4 py-8">
+      <div className="w-full max-w-[1000px] overflow-hidden rounded-3xl bg-[#646462] shadow-2xl shadow-black/60 md:grid md:min-h-[540px] md:grid-cols-[384px_1fr]">
+        <div className="flex items-center justify-center p-4 md:justify-start md:py-[60px] md:pl-[66px] md:pr-0">
+          <div className="flex w-full max-w-[340px] flex-col rounded-3xl bg-[#adacac] px-8 py-9 text-[#141414] shadow-lg md:w-[318px] md:px-10">
+            {children}
+          </div>
         </div>
-        <div className="card p-6">{children}</div>
+        <div className="relative hidden md:block" aria-hidden>
+          <Image
+            src="/brand/login-illustration.jpg"
+            alt=""
+            fill
+            sizes="620px"
+            className="object-cover [mask-image:linear-gradient(to_right,transparent,black_22%)]"
+          />
+        </div>
       </div>
     </main>
   );

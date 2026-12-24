@@ -1,5 +1,5 @@
 -- SpendWise database self-test.
--- Run it in the Supabase SQL Editor AFTER the five migrations.
+-- Run it in the Supabase SQL Editor AFTER the six migrations.
 -- It creates two throwaway users, checks that data is isolated between them, that
 -- constraints and the reporting functions behave, then ROLLS BACK. Nothing is kept.
 -- Success: the last result shows "ALL TESTS PASSED". Any failure stops with a "FAIL:" message.
@@ -8,7 +8,9 @@ begin;
 
 insert into auth.users (id, instance_id, aud, role, email, raw_user_meta_data, created_at, updated_at) values
   ('aaaaaaaa-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'selftest-a@example.test', '{"full_name":"Test A"}', now(), now()),
-  ('bbbbbbbb-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'selftest-b@example.test', '{"full_name":"Test B"}', now(), now());
+  ('bbbbbbbb-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'selftest-b@example.test', '{"full_name":"Test B"}', now(), now()),
+  -- a social-login user: the provider sends "name" instead of "full_name"
+  ('cccccccc-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'selftest-c@example.test', '{"name":"Social User"}', now(), now());
 
 -- 1. Signup trigger created a profile and 9 default categories for each user
 do $$
@@ -20,6 +22,9 @@ begin
   if n <> 9 then raise exception 'FAIL: expected 9 default categories for user A, got %', n; end if;
   if (select full_name from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001') <> 'Test A' then
     raise exception 'FAIL: full_name from signup metadata was not copied to the profile';
+  end if;
+  if (select full_name from public.profiles where id = 'cccccccc-0000-0000-0000-000000000003') <> 'Social User' then
+    raise exception 'FAIL: social-login name was not copied to the profile';
   end if;
 end $$;
 

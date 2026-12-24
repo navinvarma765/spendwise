@@ -60,3 +60,13 @@ test("budgetSchema and categorySchema", () => {
   assert.ok(!categorySchema.safeParse({ name: "", type: "income", color: "#14B8A6" }).success);
   assert.ok(!categorySchema.safeParse({ name: "Pets", type: "other", color: "#14B8A6" }).success);
 });
+
+test("forgot and reset password schemas", async () => {
+  const { forgotPasswordSchema, resetPasswordSchema } = await import("../src/lib/validation");
+  assert.ok(forgotPasswordSchema.safeParse({ email: "a@b.co" }).success);
+  assert.ok(!forgotPasswordSchema.safeParse({ email: "nope" }).success);
+  assert.ok(resetPasswordSchema.safeParse({ password: "abcdefg1", confirmPassword: "abcdefg1" }).success);
+  assert.ok(!resetPasswordSchema.safeParse({ password: "abcdefg1", confirmPassword: "abcdefg2" }).success);
+  assert.ok(!resetPasswordSchema.safeParse({ password: "short1", confirmPassword: "short1" }).success);
+  assert.ok(!resetPasswordSchema.safeParse({ password: "onlyletters", confirmPassword: "onlyletters" }).success);
+});

@@ -25,12 +25,13 @@ If you have not run the app against a Supabase project yet, do that first (READM
 Use a **separate project for production** so your test data never mixes with real data.
 
 1. In Supabase click **New project**. Pick a name, a strong database password (save it in a password manager) and a region close to your users.
-2. Open **SQL Editor** and run the files in `supabase/migrations/` one at a time, in this order. Each should end with "Success":
+2. Open **SQL Editor** and run the six files in `supabase/migrations/` one at a time, in this order. Each should end with "Success":
    1. `0001_schema.sql`
    2. `0002_rls.sql`
    3. `0003_new_user_trigger.sql`
    4. `0004_reporting_functions.sql`
    5. `0005_analytics_functions.sql`
+   6. `0006_oauth_profile_names.sql`
 
    Never edit a migration that has already run. For later changes, add a new file such as `0006_...sql`.
 3. Run `supabase/tests/database_selftest.sql` in the SQL Editor. You must see **ALL TESTS PASSED**. It rolls back, so it leaves no data behind.
@@ -84,7 +85,7 @@ Without this, confirmation emails send people to the wrong place and logins can 
 
 1. In Supabase open **Authentication > URL Configuration**.
 2. Set **Site URL** to your live address, for example `https://spendwise-xxxx.vercel.app` (or your own domain).
-3. Under **Redirect URLs** add `https://spendwise-xxxx.vercel.app/auth/callback`.
+3. Under **Redirect URLs** add both `https://spendwise-xxxx.vercel.app/auth/callback` and `https://spendwise-xxxx.vercel.app/auth/reset` (the second one makes "Forgot Password?" emails work). Social login buttons are covered in LOGIN_SETUP.md.
    For preview deployments you can also add `https://*-<your-vercel-team>.vercel.app/auth/callback`.
 4. Keep `http://localhost:3000/auth/callback` in the list only on your development project, not on production.
 
